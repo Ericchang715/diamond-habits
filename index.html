@@ -1,0 +1,2188 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f1ea">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>金剛習慣：當《金剛經》遇見《原子習慣》的實踐圖譜</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script defer src="assets/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln palette & surfaces */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts (Traditional Chinese listed first per non-Latin rules) */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --rule-moss: 2px solid var(--secondary);
+      --rule-cinnabar: 1px solid var(--tertiary);
+      --label-tracking: 0.14em;
+
+      /* 3. Shared tokens */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 3.2vw, 3.625rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Kiln typography & rules */
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+      display: inline-block;
+      margin-bottom: var(--space-sm);
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 58ch;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    h3.block-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 64ch;
+    }
+
+    .prose-wide p {
+      max-width: 68ch;
+    }
+
+    .muted {
+      color: var(--on-surface-variant);
+    }
+
+    .section-divider {
+      border: 0;
+      border-top: var(--rule-linen);
+      margin: 0;
+    }
+
+    /* Header & Hanko Seal Stamp */
+    .hero-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-linen);
+    }
+
+    .seal-stamp {
+      border: var(--rule-cinnabar);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 0.14em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      line-height: 1.3;
+      user-select: none;
+      background-color: var(--background);
+    }
+
+    .hero-lede {
+      margin-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+    }
+
+    /* Washi cards & grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .equal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .three-col-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .washi-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .washi-card.moss-spine {
+      border-left: var(--rule-moss);
+    }
+
+    .washi-card .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.625rem, 1.3rem + 1vw, 2.25rem);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      display: block;
+    }
+
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-top: var(--space-xs);
+      display: block;
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      background-color: var(--surface-container-low);
+      border-left: 2px solid var(--tertiary);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      margin: var(--space-lg) 0;
+    }
+
+    .pull-quote blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.125rem, 1rem + 0.55vw, 1.375rem);
+      font-weight: 500;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-sm);
+      font-style: normal;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .kiln-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: var(--rule-sumi);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-in-out),
+                  color var(--dur-short) var(--ease-in-out);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      text-align: left;
+    }
+
+    .kiln-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .kiln-btn.active,
+    .kiln-btn.primary-btn {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .kiln-btn.primary-btn:hover {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .kiln-btn.cinnabar-btn {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background-color: var(--background);
+    }
+
+    .kiln-btn.cinnabar-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .kiln-tag {
+      display: inline-block;
+      border-radius: var(--rounded);
+      border: var(--rule-linen);
+      background-color: var(--surface-container-low);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 2px var(--space-sm);
+      font-weight: 500;
+    }
+
+    /* Scenario Switcher */
+    .interactive-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+
+    .compare-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .compare-box {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .compare-box.highlight-box {
+      border-left: var(--rule-moss);
+    }
+
+    .compare-box-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .compare-box.highlight-box .compare-box-label {
+      color: var(--secondary);
+    }
+
+    /* Tables (Kiln spec: 1px sumi top/bottom header, linen row dividers, no zebra) */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      margin-top: var(--space-md);
+    }
+
+    table.kiln-table thead th {
+      text-align: left;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      color: var(--on-surface);
+      vertical-align: bottom;
+    }
+
+    table.kiln-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    table.kiln-table tbody td:first-child {
+      font-weight: 600;
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    /* 4-Step Habit Loop Stepper */
+    .loop-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .loop-step-btn {
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-short) var(--ease-in-out),
+                  border-color var(--dur-short) var(--ease-in-out);
+    }
+
+    .loop-step-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .loop-step-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .loop-step-btn .step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      opacity: 0.8;
+      display: block;
+    }
+
+    .loop-step-btn .step-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      display: block;
+    }
+
+    /* Chart container */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      height: 290px;
+      margin-top: var(--space-md);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    /* Form controls & Sliders */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .kiln-input,
+    .kiln-textarea {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      min-height: 44px;
+    }
+
+    .kiln-textarea {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    input[type="range"].kiln-range {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Quadrant SVG wrap */
+    .quadrant-wrap {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .quadrant-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* 100-Exercises Explorer */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .exercise-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    @container (min-width: 720px) {
+      .exercise-layout {
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        align-items: start;
+      }
+    }
+
+    .exercise-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .exercise-item-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-left: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-in-out),
+                  border-color var(--dur-short) var(--ease-in-out);
+    }
+
+    .exercise-item-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .exercise-item-btn.selected {
+      background-color: var(--surface-container);
+      border-left: var(--rule-sumi-left);
+    }
+
+    .exercise-item-btn.done .ex-status {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .ex-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .ex-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.96875rem;
+      display: block;
+    }
+
+    .ex-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    /* 21-day tracker */
+    .tracker-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+
+    .day-cell {
+      min-height: 44px;
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .day-cell:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .day-cell.checked {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Inline status message */
+    .status-note {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      min-height: 1.4em;
+      margin-top: var(--space-xs);
+    }
+
+    /* Collapsible glossary / details */
+    details.kiln-details {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      margin-top: var(--space-md);
+    }
+
+    details.kiln-details summary {
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    details.kiln-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.kiln-details[open] summary {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+
+    /* Saved habits list */
+    .saved-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .saved-row {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Wealth ladder selector */
+    .ladder-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Footer */
+    .colophon {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    @media (max-width: 780px) {
+      .two-col-grid,
+      .equal-grid,
+      .three-col-grid,
+      .compare-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .loop-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .ladder-tabs {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      body { padding: 0; }
+      .hero-header {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Responsive reading, readable diagrams and touch targets. */
+    :root { --label-size: 0.875rem; }
+    html { font-size: 100%; scroll-behavior: smooth; }
+    html, body { overflow-x: visible; }
+    .page-grid { width: 100%; overflow: visible; }
+    h1, h2, h3, p, button, a, strong, .ex-meta, .metric-label {
+      overflow-wrap: anywhere;
+    }
+    .display { line-height: 1.4; text-wrap: pretty; }
+    section[id], #exercise-detail-panel { scroll-margin-top: 1rem; }
+    .interactive-panel, .washi-card, .pull-quote, details.kiln-details {
+      padding: clamp(1rem, 2.4vw, 1.5rem);
+    }
+    .kiln-input, .kiln-textarea { font-size: 1rem; }
+    .kiln-textarea { min-height: 10rem; }
+    button { line-height: 1.5; touch-action: manipulation; }
+    .kiln-btn { white-space: normal; }
+    .field-label { flex-wrap: wrap; gap: 0.25rem 0.75rem; }
+    .field-label > span { min-width: 0; }
+    .kiln-range { margin-inline: 0; }
+    .table-scroll, .quadrant-scroll {
+      max-width: 100%; overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+    .table-scroll table { min-width: 48rem; }
+    .table-scroll th, .table-scroll td { min-width: 9rem; }
+    .scroll-hint, .storage-note {
+      font-size: 0.875rem; line-height: 1.65; color: var(--on-surface-variant);
+      margin-block: 0.5rem;
+    }
+    .chart-box { height: 330px; min-height: 0; padding: 0.75rem; }
+    .chart-box canvas { max-width: 100%; display: block; }
+    .chart-fallback { font-size: 0.875rem; color: var(--on-surface-variant); }
+    .exercise-item-btn > span:first-child, .saved-row > div { flex: 1; min-width: 0; }
+    .saved-row > button { flex: 0 0 auto; }
+    details.kiln-details summary { gap: 0.75rem; flex-wrap: wrap; }
+    .skip-link {
+      position: absolute; left: 1rem; top: 0.5rem; z-index: 10;
+      transform: translateY(-200%); background: var(--background);
+      color: var(--primary); padding: 0.75rem 1rem;
+    }
+    .skip-link:focus { transform: none; }
+    [hidden] { display: none !important; }
+    @media (max-width: 780px) {
+      .two-col-grid { gap: 1.5rem; }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 1rem;
+        padding-left: max(1rem, env(safe-area-inset-left));
+        padding-right: max(1rem, env(safe-area-inset-right));
+        padding-bottom: max(2rem, env(safe-area-inset-bottom));
+        gap: 2rem;
+      }
+      .hero-header { gap: 1rem; padding-bottom: 1.5rem; }
+      .display { font-size: clamp(1.75rem, 6.5vw, 2.125rem); }
+      .hero-lede { line-height: 1.85; }
+      .btn-row { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
+      .btn-row .kiln-btn { width: 100%; justify-content: flex-start; }
+      .field-label { flex-direction: column; align-items: flex-start; }
+      .quadrant-svg { min-width: 360px; }
+      .chart-box { height: 340px; }
+      .exercise-list {
+        max-height: 26rem; overflow-y: auto;
+        overscroll-behavior-y: contain; padding: 2px;
+      }
+      .exercise-item-btn { flex-wrap: wrap; }
+      .ex-status { white-space: normal; }
+      .tracker-grid { grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); }
+      .day-cell { min-height: 48px; }
+      .loop-step-btn { padding: 0.75rem; }
+      .saved-row { align-items: flex-start; flex-wrap: wrap; }
+    }
+    @media print {
+      .skip-link, .scroll-hint { display: none; }
+      .table-scroll, .quadrant-scroll, .exercise-list { overflow: visible; max-height: none; }
+      .table-scroll table, .quadrant-svg { min-width: 0; width: 100%; }
+    }
+  </style>
+  <noscript><style>.chart-box { display: none; }</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#sec-friction">跳至文章內容</a>
+  <main class="page-grid">
+    <noscript><p class="storage-note">啟用 JavaScript 後，即可使用練習筆記與打卡功能。</p></noscript>
+
+    <!-- HERO HEADER -->
+    <header class="hero-header">
+      <div>
+        <span class="kicker">閱讀策展與實踐手札・吳若權第 126 號著作架構</span>
+        <h1 class="display">金剛習慣：當兩千五百年的般若智慧，遇見每天進步 1% 的微小行動</h1>
+        <p class="subhead-moss">知道是覺察的起點，做到才是幸福的歸宿——把《金剛經》的無住轉念，鍛鍊成如呼吸般的日常本能。</p>
+        <p class="hero-lede">
+          現代人讀過無數經典與成長書籍，卻常在插隊爭執、照顧重擔、人際摩擦或市場震盪來襲時情緒失控。吳若權在《金剛習慣：金剛經×原子習慣的100個人生練習》（有鹿文化，2026 年 10 月出版）中，將三十年讀經與照護生命的體悟，與西方行為科學結合，提出一套「邊讀、邊寫、邊做」的心智轉化系統。
+        </p>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">金剛習慣・百題實修</div>
+    </header>
+
+    <!-- KEY METRICS -->
+    <section aria-label="全書核心結構指標">
+      <div class="card-grid">
+        <div class="washi-card">
+          <span class="metric-label">原典拆解</span>
+          <span class="value">32 分</span>
+          <span class="note">逐字翻譯、金剛小詞典與佛學典故</span>
+        </div>
+        <div class="washi-card">
+          <span class="metric-label">實踐題庫</span>
+          <span class="value">100 題</span>
+          <span class="note">100 磅道林紙裸背線裝，180 度攤平書寫</span>
+        </div>
+        <div class="washi-card moss-spine">
+          <span class="metric-label">複利效應</span>
+          <span class="value">37.78×</span>
+          <span class="note">每日微調 +1% 持續一年，積微塵成大千世界</span>
+        </div>
+        <div class="washi-card">
+          <span class="metric-label">修練路徑</span>
+          <span class="value">4 大輯</span>
+          <span class="note">發心、轉念、放下、前行的漸進式閉環</span>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- SECTION 1: KNOWING VS DOING -->
+    <section class="prose-wide reveal-section" id="sec-friction">
+      <span class="kicker">壹・困境拆解</span>
+      <h2 class="section-title">為何道理懂了那麼多，遇到事情依然過不去？</h2>
+      <p>
+        從腦科學的角度來看，「知道」只是大腦在邏輯認知層面的運算；然而「做到」卻需要讓行為變成身心合一的直覺反應。當生活壓力驟增時，若在情緒爆發當下還要費力提醒自己「我要放下、我要慈悲」，往往早已來不及。更常見的內耗，是對外在雖維持禮貌、不與人爭吵，內心卻反覆生悶氣，拿別人的錯誤懲罰自己。
+      </p>
+      <p>
+        吳若權在三十歲前夕於德國萊茵河畔的親身經歷，正好為這份執著下了註腳：他沿著沙沙作響的水聲走了二十多分鐘，滿心期待見到萊茵河，卻只看見一條兩旁種滿高大樹木的林蔭道。就在他感到失落之際，遠處土堤後方竟水平移動著貨船的頂部——原來樹浪與海浪聲相似，他心心念念的萊茵河一直就在身旁。這段經驗在他的心田種下了《金剛經》「凡所有相，皆是虛妄」的種子：感官與當下腦筋所下的判斷，往往只是暫時的片面認知。
+      </p>
+
+      <div class="interactive-panel" aria-labelledby="friction-tool-title">
+        <h3 class="block-title" id="friction-tool-title">情境切換實驗：當內耗發生時，大腦如何重組反應？</h3>
+        <p class="muted" style="margin-bottom: var(--space-md);">點選下方四種常見生活卡關情境，對照「慣性反應」與「金剛習慣雙向轉念」的差異：</p>
+        <div class="btn-row" role="group" aria-label="生活卡關情境選擇">
+          <button type="button" class="kiln-btn active" id="fric-btn-0" onclick="selectFriction(0)">排隊插隊與無名火</button>
+          <button type="button" class="kiln-btn" id="fric-btn-1" onclick="selectFriction(1)">對人產生主觀成見</button>
+          <button type="button" class="kiln-btn" id="fric-btn-2" onclick="selectFriction(2)">長期照護與病苦焦慮</button>
+          <button type="button" class="kiln-btn" id="fric-btn-3" onclick="selectFriction(3)">職場挫折與自我否定</button>
+        </div>
+        <div class="compare-split">
+          <div class="compare-box">
+            <span class="compare-box-label">慣性反應（被表相與執念牽引）</span>
+            <p id="fric-old" style="margin: 0;">有人插隊或在車廂大聲講話，立刻覺得對方「不守秩序、不尊重人」，即使當場禮貌提醒或忍住不發作，心裡仍反覆生悶氣，拿別人的錯誤懲罰自己。</p>
+          </div>
+          <div class="compare-box highlight-box">
+            <span class="compare-box-label" id="fric-ex-ref">金剛習慣機制（覺察＋微行動）</span>
+            <p id="fric-new" style="margin: 0;">練習 015「我可能錯了」與覺察抽離：看見「情緒正像潮水升起」，不急著壓抑也不直接衝突，辨識出「他應該要讓步」只是自己的執念，等待情緒自然退潮。</p>
+          </div>
+        </div>
+      </div>
+
+      <details class="kiln-details">
+        <summary>
+          <span>延伸閱讀：吳若權整理的《金剛經》三種入門讀法（EP175）</span>
+          <span class="kiln-tag">展開對照</span>
+        </summary>
+        <div class="three-col-grid">
+          <div class="compare-box">
+            <span class="compare-box-label">方法一・逐字深讀</span>
+            <p style="margin: 0;">研讀大部頭大師著作（如星雲大師、南懷瑾老師注疏），徹底釐清所有佛學專有名詞與各部經典的縱深比較。</p>
+          </div>
+          <div class="compare-box">
+            <span class="compare-box-label">方法二・金句生活學習法</span>
+            <p style="margin: 0;">若時間有限，可先從《捨得自己》或星雲大師《成就的祕訣：金剛經》（無相布施、無我度生、無住生活、無得而修）的金句與生活故事切入。</p>
+          </div>
+          <div class="compare-box highlight-box">
+            <span class="compare-box-label">方法三・集體共修陪跑法</span>
+            <p style="margin: 0;">《金剛習慣》的設計核心：以白話翻譯、金剛小詞典與 100 道原子習慣練習題，讓讀者在日常生活中邊讀邊做。</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- SECTION 2: EAST MEETS WEST MECHANISM -->
+    <section class="reveal-section" id="sec-mechanism">
+      <span class="kicker">貳・核心架構</span>
+      <h2 class="section-title">東西智慧的雙向奔赴：一個談「心」，一個談「行動」</h2>
+      <p>
+        《原子習慣》強調「成為那樣的人」，透過微小的身分認同改變行為；《金剛經》則更進一步指出，當你真正成為有智慧、有慈悲的人，助人與修持會像呼吸一樣自然，根本不會刻意記錄自己呼吸了幾次，也不再執著於「我相」。兩者結合，恰好解決了「空談心法卻做不到」與「過度自律卻陷入績效焦慮」的兩難。
+      </p>
+
+      <p class="scroll-hint">表格可左右滑動，查看四種分析維度的完整比較。</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="東西智慧比較表，可左右捲動">
+        <table class="kiln-table">
+          <thead>
+            <tr>
+              <th>分析維度</th>
+              <th>《原子習慣》（西方行為科學）</th>
+              <th>《金剛經》（東方般若智慧）</th>
+              <th>《金剛習慣》（雙向整合體系）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>核心目標</td>
+              <td>透過行為微調建立理想的身分認同</td>
+              <td>破除我相、人相、眾生相、壽者相，證悟自性無我</td>
+              <td>將般若智慧內化為不費力的自動化日常本能</td>
+            </tr>
+            <tr>
+              <td>驅動機制</td>
+              <td>習慣迴路（提示、渴望、回應、獎賞）與環境設計</td>
+              <td>覺察無常、轉化心念與離相布施</td>
+              <td>以極低門檻的原子微行動落實佛陀教導</td>
+            </tr>
+            <tr>
+              <td>內耗防範</td>
+              <td>易因執著數字與進度產生績效焦慮</td>
+              <td>易因缺乏具體步驟而陷入知易行難</td>
+              <td>以「無住」精神推動累積，專注當下而不綁定回報</td>
+            </tr>
+            <tr>
+              <td>終極狀態</td>
+              <td>自律且具高生產力的理想自我</td>
+              <td>應無所住而生其心，如如不動</td>
+              <td>慈悲與助人如同呼吸般自然無我</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two-col-grid" style="margin-top: var(--space-xl);">
+        <!-- Interactive 4-Step Loop -->
+        <div class="interactive-panel">
+          <span class="kicker">機制拆解一・四步習慣迴路</span>
+          <h3 class="block-title">佛陀的修行路徑，如何對應原子習慣四步驟？</h3>
+          <p class="muted" style="font-size: 0.9375rem;">點選下方四個階段，觀察西方習慣迴路與《金剛經》的精準映照：</p>
+          <div class="loop-steps" role="group" aria-label="四步習慣迴路">
+            <button type="button" class="loop-step-btn active" id="loop-btn-0" onclick="selectLoopStep(0)">
+              <span class="step-num">STEP 01</span>
+              <span class="step-name">提示</span>
+            </button>
+            <button type="button" class="loop-step-btn" id="loop-btn-1" onclick="selectLoopStep(1)">
+              <span class="step-num">STEP 02</span>
+              <span class="step-name">渴望</span>
+            </button>
+            <button type="button" class="loop-step-btn" id="loop-btn-2" onclick="selectLoopStep(2)">
+              <span class="step-num">STEP 03</span>
+              <span class="step-name">回應</span>
+            </button>
+            <button type="button" class="loop-step-btn" id="loop-btn-3" onclick="selectLoopStep(3)">
+              <span class="step-num">STEP 04</span>
+              <span class="step-name">獎賞</span>
+            </button>
+          </div>
+          <div class="washi-card moss-spine" style="margin-top: var(--space-md); background-color: var(--background);">
+            <span class="metric-label" id="loop-pair-title">原子習慣「提示」 × 佛陀「看見痛苦」</span>
+            <p id="loop-pair-desc" style="margin: 0;">釋迦牟尼佛走出王宮城牆，看見民間生老病死的真實苦難，這就是覺醒的「提示」。在生活中，當你感到煩躁、焦慮或受挫的瞬間，正是提醒你啟動覺察練習的訊號。</p>
+          </div>
+        </div>
+
+        <!-- Interactive Compounding Chart -->
+        <div class="interactive-panel">
+          <span class="kicker">機制拆解二・微塵複利效應</span>
+          <h3 class="block-title">三千大千世界，源自無數「微塵」的每日聚合</h3>
+          <p class="muted" style="font-size: 0.9375rem;">
+            《金剛經》以碎微塵聚合喻大千世界；《原子習慣》計算每日進步 1%，一年可累積為 37.78 倍。拖動天數滑桿，檢視微行動與慣性衰退的差距：
+          </p>
+          <div class="field-group" style="margin-bottom: var(--space-sm);">
+            <label class="field-label" for="day-slider">
+              <span>觀察持續天數（第 1 至 365 天）</span>
+              <span id="day-readout" style="font-family: var(--font-label); color: var(--secondary);">第 365 天｜37.78× vs 0.03×</span>
+            </label>
+            <input type="range" id="day-slider" class="kiln-range" min="1" max="365" value="365" oninput="updateCompoundingChart(this.value)">
+          </div>
+          <div class="chart-box">
+            <canvas role="img" id="compoundingChart" aria-label="每日進步1%與每日退步1%複利曲線對照圖"></canvas>
+          </div>
+          <p class="chart-fallback" id="compounding-fallback" hidden>第 365 天：每日進步 1% 為 37.78 倍，每日退步 1% 為 0.03 倍。</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- SECTION 3: 4-QUADRANT CROSS ANALYSIS -->
+    <section class="reveal-section" id="sec-quadrant">
+      <span class="kicker">參・十字分析法</span>
+      <h2 class="section-title">「法者，無法可說」：別盲從別人的超慢跑，找出你的天賦象限</h2>
+      <p>
+        《金剛經》說「法者，無法可說，是名說法」，意即抵達圓滿並沒有唯一僵化的道路。吳若權在直播中以「超慢跑」為例：同事推薦超慢跑很好，但如果你一跑膝蓋就痛、毫無興趣，勉強模仿終究會放棄。透過「天賦熱情」與「執行成效」構成的十字四象限，你可以找出真正適合自己的生活練習。
+      </p>
+
+      <div class="two-col-grid interactive-panel">
+        <div>
+          <h3 class="block-title">個人習慣四象限定位儀</h3>
+          <div class="field-group">
+            <label class="field-label" for="habit-name-input">你想建立的日常微習慣名稱</label>
+            <input type="text" id="habit-name-input" class="kiln-input" value="每日安靜閱讀與筆記 10 分鐘" maxlength="40">
+          </div>
+          <div class="btn-row" style="margin-bottom: var(--space-md);" aria-label="預設習慣範例">
+            <button type="button" class="kiln-btn" onclick="loadHabitPreset('河堤跑步或划船有氧', 8, 9)">第一象限範例</button>
+            <button type="button" class="kiln-btn" onclick="loadHabitPreset('慢慢散步（以減重為目標）', 8, 3)">第二象限範例</button>
+            <button type="button" class="kiln-btn" onclick="loadHabitPreset('盲從超慢跑（膝蓋不適）', 2, 2)">第三象限範例</button>
+            <button type="button" class="kiln-btn" onclick="loadHabitPreset('他人推薦的居家訓練', 3, 8)">第四象限範例</button>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="passion-slider">
+              <span>天賦與熱情契合度（1–10 分）</span>
+              <span id="passion-val" style="font-family: var(--font-label);">8 分</span>
+            </label>
+            <input type="range" id="passion-slider" class="kiln-range" min="1" max="10" value="8" oninput="updateQuadrant()">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="effect-slider">
+              <span>實際執行成效與可行性（1–10 分）</span>
+              <span id="effect-val" style="font-family: var(--font-label);">8 分</span>
+            </label>
+            <input type="range" id="effect-slider" class="kiln-range" min="1" max="10" value="8" oninput="updateQuadrant()">
+          </div>
+
+          <div class="washi-card" style="background-color: var(--background);">
+            <span class="metric-label" id="quad-diagnosis-title">第一象限：有天賦熱情 × 執行效果佳（得心應手）</span>
+            <p id="quad-diagnosis-body" style="margin: 0;">這正是最適合你的個人修練路徑。就像喜歡跑步的人靠有氧維持健康，做起來幾乎不費意志力，最容易長久累積成「金剛習慣」。</p>
+          </div>
+
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="kiln-btn primary-btn" onclick="saveHabitToList()">加入我的習慣定位清單</button>
+            <span class="status-note" id="habit-save-status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div>
+          <div class="quadrant-wrap">
+            <span class="kicker" style="margin-bottom: var(--space-xs);">四象限即時座標圖</span>
+            <p class="scroll-hint">手機可左右滑動座標圖，定位結果顯示在滑桿下方。</p>
+            <div class="quadrant-scroll" tabindex="0" role="region" aria-label="四象限座標圖，可左右捲動">
+            <svg class="quadrant-svg" viewBox="0 0 360 320" role="img" aria-label="天賦熱情與執行成效十字四象限圖">
+              <!-- Quadrant fills -->
+              <rect x="40" y="20" width="150" height="130" fill="var(--surface-container-low)" />
+              <rect x="190" y="20" width="150" height="130" fill="var(--surface-container)" />
+              <rect x="40" y="150" width="150" height="130" fill="var(--surface-container-low)" />
+              <rect x="190" y="150" width="150" height="130" fill="var(--surface-container-low)" />
+
+              <!-- Axes -->
+              <line x1="40" y1="150" x2="340" y2="150" stroke="var(--outline)" stroke-width="1.5" />
+              <line x1="190" y1="20" x2="190" y2="280" stroke="var(--outline)" stroke-width="1.5" />
+              <rect x="40" y="20" width="300" height="260" fill="none" stroke="var(--outline-variant)" stroke-width="1" />
+
+              <!-- Quadrant Labels -->
+              <text x="50" y="40" font-size="11" fill="var(--on-surface-variant)" font-family="var(--font-body)">第四象限：盲從他人</text>
+              <text x="50" y="55" font-size="10" fill="var(--on-surface-variant)" font-family="var(--font-body)">有效但無熱情</text>
+
+              <text x="200" y="40" font-size="11" font-weight="600" fill="var(--secondary)" font-family="var(--font-body)">第一象限：得心應手</text>
+              <text x="200" y="55" font-size="10" fill="var(--secondary)" font-family="var(--font-body)">天賦熱情 × 高成效</text>
+
+              <text x="50" y="255" font-size="11" fill="var(--tertiary)" font-family="var(--font-body)">第三象限：雙輸放棄</text>
+              <text x="50" y="270" font-size="10" fill="var(--on-surface-variant)" font-family="var(--font-body)">無興趣且成效差</text>
+
+              <text x="200" y="255" font-size="11" fill="var(--on-surface-variant)" font-family="var(--font-body)">第二象限：喜愛但低效</text>
+              <text x="200" y="270" font-size="10" fill="var(--on-surface-variant)" font-family="var(--font-body)">需調整目標或方法</text>
+
+              <!-- Axis titles -->
+              <text x="190" y="305" text-anchor="middle" font-size="11" fill="var(--on-surface)" font-family="var(--font-body)">天賦熱情 →</text>
+              <text x="18" y="150" text-anchor="middle" transform="rotate(-90 18 150)" font-size="11" fill="var(--on-surface)" font-family="var(--font-body)">執行成效 →</text>
+
+              <!-- User point -->
+              <circle id="quad-dot-ring" cx="275" cy="70" r="14" fill="none" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="3 3" />
+              <circle id="quad-dot" cx="275" cy="70" r="7" fill="var(--tertiary)" />
+              <text id="quad-dot-label" x="275" y="96" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-surface)" font-family="var(--font-body)">目前位置 (8, 8)</text>
+            </svg>
+            </div>
+          </div>
+
+          <div id="saved-habits-container" style="margin-top: var(--space-md);">
+            <span class="ex-meta">已紀錄的個人習慣定位（自動儲存）：</span>
+            <div class="saved-list" id="saved-habits-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- SECTION 4: 4 VOLUMES & 100 EXERCISES WORKBENCH -->
+    <section class="reveal-section" id="sec-workbook">
+      <span class="kicker">肆・百題實修工作坊</span>
+      <h2 class="section-title">從「發心」到「放下」：四大輯經典練習手寫簿</h2>
+      <p>
+        書中將《金剛經》三十二分轉化為四大輯、一百個不需照順序做的人生練習：你不必急著做完一百題，只需先挑選此刻最在意的課題寫下覺察。像是過去許多人讀到第九分「一相無相分」的須陀洹、斯陀含、阿那含、阿羅漢四果便感到晦澀，書中便以「金剛小詞典」與「習慣階梯對照核實表」拆解；讀到第十七分「究竟無我分」，則提醒我們卸下「我在幫你」的隱形心理摩擦力。
+      </p>
+
+      <div class="pull-quote">
+        <blockquote>「每一次放下，都是複利的開始；每一個轉念，都是幸福的種子。世間所有看似繞遠的路途，其實都是心靈最直接的抵達。」</blockquote>
+        <cite>—— 吳若權《金剛習慣》核心語錄</cite>
+      </div>
+
+      <div class="card-wrapper interactive-panel">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-md);">
+          <div class="btn-row" role="group" aria-label="篩選練習輯別">
+            <button type="button" class="kiln-btn active" id="vol-btn-all" onclick="filterVolume('all')">全部精選 (16 題)</button>
+            <button type="button" class="kiln-btn" id="vol-btn-1" onclick="filterVolume('1')">輯一・發心</button>
+            <button type="button" class="kiln-btn" id="vol-btn-2" onclick="filterVolume('2')">輯二・轉念</button>
+            <button type="button" class="kiln-btn" id="vol-btn-3" onclick="filterVolume('3')">輯三・放下</button>
+            <button type="button" class="kiln-btn" id="vol-btn-4" onclick="filterVolume('4')">輯四・前行</button>
+          </div>
+          <span class="kiln-tag" id="practice-progress-badge">已完成實作：0 / 16 題</span>
+        </div>
+
+        <p class="storage-note" id="storage-status" aria-live="polite">筆記與打卡保存在目前瀏覽器，可匯出文字檔備份。</p>
+        <p class="scroll-hint">手機上的練習清單可上下捲動；選題後即可前往筆記區。</p>
+        <div class="exercise-layout">
+          <div class="exercise-list" id="exercise-list" aria-label="練習題清單"></div>
+
+          <div class="washi-card" style="background-color: var(--background);" id="exercise-detail-panel" aria-live="polite">
+            <span class="ex-meta" id="detail-chapter">輯一｜法會因由分第一</span>
+            <h3 class="block-title" id="detail-title" style="margin-top: var(--space-xs);">練習 001：如是我聞——記錄並分享一句觸動你的話</h3>
+            <p id="detail-desc" style="margin-bottom: var(--space-md);">許多佛經以「如是我聞」開篇。這不只是記載聽聞，更是在生活裡主動接住智慧的起點，並透過分享完成最初步的「法布施」。</p>
+
+            <div class="compare-box highlight-box" style="margin-bottom: var(--space-md); background-color: var(--surface-container-low);">
+              <span class="compare-box-label">經典與習慣雙向提示</span>
+              <p id="detail-prompt" style="margin: 0;">從最近兩週讀過的一本書、聽過的一場演講、看過的劇集或歌詞裡，寫下一句最觸動你的話，並思考它為什麼此刻會走進你的生命。</p>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="reflection-input">我的金剛練習手寫筆記（自動儲存至個人狀態）</label>
+              <textarea id="reflection-input" class="kiln-textarea" oninput="saveCurrentReflection(this.value)"></textarea>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="kiln-btn primary-btn" id="toggle-done-btn" onclick="toggleExerciseDone()">標記為已完成今日練習</button>
+              <button type="button" class="kiln-btn" onclick="exportJournal()">匯出練習紀錄 (.txt)</button>
+              <button type="button" class="kiln-btn cinnabar-btn" id="reset-all-btn" onclick="handleResetAll(this)">重設全部紀錄</button>
+            </div>
+            <div class="status-note" id="journal-status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- 21-Day Habit Tracker -->
+        <div style="margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: var(--rule-linen);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+            <div>
+              <h3 class="block-title" style="margin-bottom: var(--space-xs);">21 天讀經／微行動追蹤表</h3>
+              <p class="muted" style="margin: 0; font-size: 0.9375rem;">如書中所附的 21 天追蹤表：每天讀一頁或執行一次兩分鐘微行動，不計較成果，只累積覺察（已打卡 <strong id="day-streak-count">0</strong> / 21 天）。</p>
+            </div>
+          </div>
+          <div class="tracker-grid" id="tracker-21-grid" role="group" aria-label="21天習慣打卡網格"></div>
+        </div>
+      </div>
+
+      <details class="kiln-details">
+        <summary>
+          <span>金剛小詞典：讀懂「四相」與「沙門四果」的快速鑰匙</span>
+          <span class="kiln-tag">名詞解析</span>
+        </summary>
+        <div class="equal-grid">
+          <div>
+            <p style="margin-bottom: var(--space-sm);"><strong>破除四相（破除心理摩擦的根源）</strong></p>
+            <p class="muted" style="margin: 0;">包含「我相、人相、眾生相、壽者相」。第十七分強調「滅度一切眾生已，而無有一眾生實滅度者」——做了好事便讓它隨風而去，若心裡總掛著「我在幫你」，便落入了四相與隱形交易心態，反成內耗。</p>
+          </div>
+          <div>
+            <p style="margin-bottom: var(--space-sm);"><strong>沙門四果（第九分：修行與習慣階梯）</strong></p>
+            <p class="muted" style="margin: 0;">須陀洹（入流，剛建立習慣入門）、斯陀含（一往來）、阿那含（不還）、阿羅漢（圓滿自如）。佛陀問須菩提「得須陀洹果否」，正是提醒建立習慣者：無論走到哪一階，都不要沾沾自喜（著相），也不要因未達標而自我挫折。</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- SECTION 5: REAL-WORLD APPLICATIONS & QUIET INVESTING -->
+    <section class="reveal-section" id="sec-domains">
+      <span class="kicker">伍・日常實踐場域</span>
+      <h2 class="section-title">從病苦照護、人際自由，到與市場保持距離的「不住相理財」</h2>
+      <p>
+        當「微觀原子行動」與「宏觀無住智慧」內化之後，便能遷移到當代人最容易焦慮的三個現實場域：
+      </p>
+
+      <div class="equal-grid" style="margin-bottom: var(--space-xl);">
+        <div class="washi-card">
+          <span class="metric-label">場域一・長期照護與身心病苦（EP171）</span>
+          <h3 class="block-title">切斷「預期性焦慮」的二次受苦</h3>
+          <p style="margin-bottom: var(--space-sm);">
+            吳若權母親歷經兩度中風與罹癌治療，父親亦驟然離世。三十年照護路讓他體悟：生理病痛是「一次受苦」，但腦中不斷擔心「會不會好、會不會復發」的妄念卻造成「二次受苦」。
+          </p>
+          <p class="muted" style="margin: 0;">
+            解法是積極治療卻不執著於「必須恢復原狀」的完美焦慮；在日常照護微行動中維持秩序，學會與無常和苦難和平共處。
+          </p>
+        </div>
+
+        <div class="washi-card moss-spine">
+          <span class="metric-label">場域二・人際衝突與失敗防禦（第 17 分）</span>
+          <h3 class="block-title">把「我」從成敗標籤中抽離出來</h3>
+          <p style="margin-bottom: var(--space-sm);">
+            面對別人誤會或態度惡劣，盡本分解釋後，對方是否接受已非我們能控制。遭遇面試失利或專案搞砸時，則可套用「無我防護罩」：那只是一件客觀發生的事件，不等於「我是失敗者」。
+          </p>
+          <p class="muted" style="margin: 0;">
+            沒有「我」去佔有成功的榮耀，自然也沒有「我」會被失敗徹底擊垮——贏了不驕傲，輸了不崩潰。
+          </p>
+        </div>
+      </div>
+
+      <!-- Cross-source Finance Synthesis: Diamond Habits x Introvert Finance -->
+      <div class="interactive-panel">
+        <span class="kicker">場域三・投資理財的跨界對話（《金剛習慣》EP173 × 愛瑞克《I人理財》）</span>
+        <h3 class="block-title">不住相投資與財富階梯：少一點追逐，多一點紀律與時間</h3>
+        <p>
+          在資本市場中，最昂貴的成本往往來自「雜訊過多」與「頻繁進出」。吳若權在《金剛習慣》提出理財三大心法——<strong>不住相投資</strong>（看穿市場短期漲跌與詐騙表相）、<strong>紀律化微行動</strong>（如恆河沙與微塵般一塊兩塊累積）、<strong>如如不動的心態</strong>（以利他發心與平靜面對波動）。這與特許金融分析師（CFA）愛瑞克在《I人理財：不看盤、不盲從的財富階梯實戰法則》（天下文化，2026 年 11 月出版）所主張的「與市場保持優雅的距離」不謀而合。
+        </p>
+
+        <div class="compare-split" style="margin-bottom: var(--space-lg);">
+          <div class="compare-box">
+            <span class="compare-box-label">雜訊陷阱（高內耗看盤模式）</span>
+            <p style="margin: 0;">股市一跌就緊盯 App、見別人賺錢便懷疑自己、每天讀財經新聞卻愈看愈亂、進出頻繁被手續費與交易稅侵蝕獲利——心隨「虛妄市場相」劇烈起伏。</p>
+          </div>
+          <div class="compare-box highlight-box">
+            <span class="compare-box-label">安靜致富（不住相 × I人紀律模式）</span>
+            <p style="margin: 0;">運用市值型 ETF、定期定額與資產配置建立自動化微行動；少一點預測、多一點時間，看清自己身處的財富階梯，讓複利換回人生的選擇權與自由。</p>
+          </div>
+        </div>
+
+        <h3 class="block-title" style="font-size: 1.0625rem;">財富階梯實戰對照：不同資產規模，該如何修練紀律？</h3>
+        <div class="ladder-tabs" role="group" aria-label="選擇財富階梯階段" style="margin-bottom: var(--space-md);">
+          <button type="button" class="kiln-btn active" id="lad-btn-0" onclick="selectLadder(0)">第一階：10 萬起步期</button>
+          <button type="button" class="kiln-btn" id="lad-btn-1" onclick="selectLadder(1)">第二階：100 萬累積期</button>
+          <button type="button" class="kiln-btn" id="lad-btn-2" onclick="selectLadder(2)">第三階：1,000 萬配置與 FIRE</button>
+        </div>
+        <div class="washi-card" style="background-color: var(--background);">
+          <span class="metric-label" id="lad-title">10 萬起步階・專注本業與微塵累積</span>
+          <p id="lad-desc" style="margin: 0;">《I人理財》指出，小資金階段切忌因想快速翻倍而頻繁殺進殺出，否則手續費與交易稅會吃光獲利；《金剛習慣》則提醒「識破非法相防詐陷阱」，不碰自己看不懂的高槓桿與明牌。專注本業收入與儲蓄率，用小額定期定額市值型 ETF 開始第一塊錢的微塵累積。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLOPHON & SOURCES -->
+    <footer class="colophon">
+      <p style="margin-bottom: var(--space-xs);">
+        <strong>資料來源與策展說明</strong>：本互動專頁依據公開資料編整製作，內容完全取材自以下來源——
+      </p>
+      <p style="margin: 0; line-height: 1.8;">
+        吳若權著《金剛習慣：金剛經×原子習慣的100個人生練習》（有鹿文化，2026年10月）之誠品線上、紀伊國屋書店、文訊雜誌社、BookManta 書評及 Kobo 書籍簡介；YouTube「吳若權幸福書房」《殘酷邏輯》EP171、EP172、EP173、EP175 直播逐字稿與《權式重點》Podcast EP548–549；YouTube「東方哲學頻道」《金剛經講義語錄17究竟無我分第十七》；中時翻爆專訪〈吳若權金剛習慣 看見人生智慧〉；研究報告《東西智慧的跨界交融：吳若權〈金剛習慣〉之心智架構、實踐機制與時代意義研究》；以及愛瑞克（Eric Yu, CFA）著《I人理財：不看盤、不盲從的財富階梯實戰法則》（天下文化，2026年11月）Kobo 書籍簡介。
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    const FRICTION_CASES = [
+      {
+        oldText: `有人插隊或在車廂大聲講話，立刻覺得對方「不守秩序、不尊重人」，即使當場禮貌提醒或忍住不發作，心裡仍反覆生悶氣，拿別人的錯誤懲罰自己。`,
+        newText: `練習 015「我可能錯了」與覺察抽離：看見「情緒正像潮水升起」，不急著壓抑也不直接衝突，辨識出「他應該要讓步」只是自己的執念，等待情緒自然退潮。`,
+        ref: `金剛習慣機制（情緒觀察員 × 破除執念）`
+      },
+      {
+        oldText: `對某位同事或親友產生負面標籤後，對方說什麼都覺得刺耳；即使旁人幫忙解釋，內心仍抗拒「你根本不了解他」，陷入長期的關係內耗。`,
+        newText: `練習 015「拆解對人的虛妄判斷」與《忍辱波羅蜜》：暫停主觀標籤，反問「這是事實，還是我的投射？」看見對方行為背後也許正承受著未癒的創傷，停止無謂論辯。`,
+        ref: `金剛習慣機制（練習 015 × 練習 027 無諍三昧）`
+      },
+      {
+        oldText: `陪伴病患往返醫院與工作之間，腦袋每天反覆擔心「會不會惡化、下次檢查結果好不好」，在生理疲憊之外又加上一層對未來的恐懼。`,
+        newText: `練習 043「成為心情氣象台的觀察員」與「不住相照護」：區分身體的「一次受苦」與預期性妄念的「二次受苦」，只專注眼前的給藥、扶抱與傾聽，不對完美結果強求。`,
+        ref: `金剛習慣機制（切斷預期性焦慮連鎖反應）`
+      },
+      {
+        oldText: `面試沒上、專案出錯或業績不如預期，立刻將事件貼上標籤，認定「我就是個失敗者」，或陷入績效數字焦慮而放棄原本的好習慣。`,
+        newText: `練習 013「撕掉數字標籤」與第 17 分「究竟無我」：把「我」從單一失敗事件中抽離，數字只是檢視紀律的輔助工具，回到「我是個持續學習改進的人」之本質。`,
+        ref: `金剛習慣機制（練習 013 × 第 17 分無我防護罩）`
+      }
+    ];
+
+    const LOOP_STEPS = [
+      {
+        title: `原子習慣「提示」 × 佛陀「看見痛苦」`,
+        desc: `釋迦牟尼佛走出王宮城牆，看見民間生老病死的真實苦難，這就是覺醒的「提示」。在生活中，當你感到煩躁、焦慮或受挫的瞬間，正是提醒你啟動覺察練習的訊號。`
+      },
+      {
+        title: `原子習慣「渴望」 × 佛陀「盼望眾生覺醒」`,
+        desc: `看見苦難後生起離苦得樂、協助一切眾生覺醒的願心。對應到個人習慣，就是不再出於恐懼或炫耀去改變，而是打從心底渴望成為一個情緒平穩、有智慧與餘裕的人。`
+      },
+      {
+        title: `原子習慣「回應」 × 佛陀「降伏其心與六度」`,
+        desc: `透過布施、持戒、忍辱、精進、禪定、智慧（六度波羅蜜）在日常重複練習。搭配原子習慣「兩分鐘法則」，先做一個極微小的行動（如匿名撿起路邊垃圾、深呼吸十秒），降低啟動阻力。`
+      },
+      {
+        title: `原子習慣「獎賞」 × 佛陀「如如不動的大自在」`,
+        desc: `行為必須帶來即時的正面回饋才能持久。《金剛經》給予最高級的獎賞不是外在掌聲，而是每一次微小的轉念與放下之後，內心隨即湧現的輕盈、平靜與大自在。`
+      }
+    ];
+
+    const EXERCISES = [
+      {
+        id: `ex-001`,
+        vol: `1`,
+        num: `練習 001`,
+        chapter: `輯一｜法會因由分第一`,
+        title: `如是我聞——記錄並分享一句觸動你的話`,
+        desc: `許多佛經以「如是我聞」開篇。這不只是記載聽聞，更是在生活裡主動接住智慧的起點，並透過分享完成最初步的「法布施」。`,
+        prompt: `從最近兩週讀過的一本書、聽過的一場演講、看過的劇集或歌詞裡，寫下一句最觸動你的話，並思考它為什麼此刻會走進你的生命。`
+      },
+      {
+        id: `ex-007`,
+        vol: `1`,
+        num: `練習 007`,
+        chapter: `輯一｜大乘正宗分第三`,
+        title: `兩分鐘無我法則——做一件不被發現的好事`,
+        desc: `結合《原子習慣》兩分鐘微行動與「無相布施」。不需等到宏大計畫才行善，從極低門檻、不需要別人知道的小事開始。`,
+        prompt: `今天花兩分鐘為他人或環境做一件微小的善事（例如撿起路邊落下的傳單或垃圾、默默把公共空間擺整齊），做完即轉身離開，不求致謝，連續計畫三天。`
+      },
+      {
+        id: `ex-013`,
+        vol: `1`,
+        num: `練習 013`,
+        chapter: `輯一｜如理實見分第五（P.53）`,
+        title: `撕掉數字標籤，回歸「行動本質」`,
+        desc: `我們常被體重、業績、卡路里或帳戶金額控制情緒。數字在過程中能幫助我們維持紀律，但執行完畢後必須放掉數字執念。`,
+        prompt: `寫下一個最近讓你產生焦慮的數字指標（例如體重、存款、閱讀頁數），練習把目光移回行動本身：「我是一個正在認真照顧健康／規畫財務的人」。`
+      },
+      {
+        id: `ex-015`,
+        vol: `1`,
+        num: `練習 015`,
+        chapter: `輯一｜如理實見分第五`,
+        title: `我可能錯了——拆解對人的「虛妄判斷」`,
+        desc: `如同萊茵河畔把樹浪誤認為河浪，我們眼耳所見所聞與腦中成見，未必是事情全貌。「凡所有相，皆是虛妄」。`,
+        prompt: `回想一位最近讓你感到討厭或誤會的人，寫下你對他的貼標籤評語，並在旁邊補上一句：「這只是我目前的片面認知，我可能錯了。」`
+      },
+      {
+        id: `ex-018`,
+        vol: `1`,
+        num: `練習 018`,
+        chapter: `輯一｜正信希有分第六`,
+        title: `金剛法眼防詐——識破「非法相」的陷阱`,
+        desc: `無論在人際或金融投資裡，包裝得愈華麗、愈急迫催促你立刻決定的表相，愈需要冷靜看穿本質，不被貪婪與恐懼牽著走。`,
+        prompt: `記錄最近收到的一個誘惑資訊（高報酬投資、限時促銷或情緒勒索），列出它用來吸引注意的「表相」與你查證後的「事實」。`
+      },
+      {
+        id: `ex-027`,
+        vol: `2`,
+        num: `練習 027`,
+        chapter: `輯二｜無諍三昧`,
+        title: `無諍三昧的日常斷捨離`,
+        desc: `資訊過載與社群評價焦慮常把我們拉進無止境的爭辯。建立心理屏障，停止無意義的口舌之爭與網路筆戰。`,
+        prompt: `今天遇到一個讓你忍不住想反駁或留言爭辯的話題時，刻意按下暫停鍵，把原本要回嘴的時間拿來泡茶、散步或深呼吸。`
+      },
+      {
+        id: `ex-029`,
+        vol: `2`,
+        num: `練習 029`,
+        chapter: `輯二｜應無所住`,
+        title: `日常中的無住生心`,
+        desc: `現代人常有「我付出了就該得到回報」的隱形合約。訓練自己在處理瑣碎家務或工作時，專注當下行動本身，不預設讚美與回報。`,
+        prompt: `挑選一件今天必須做的重複性任務（如洗碗、照顧家人、整理報表），專注感受手中的觸感與呼吸節奏，不抱怨也不期待別人稱讚。`
+      },
+      {
+        id: `ex-043`,
+        vol: `2`,
+        num: `練習 043`,
+        chapter: `輯二｜離相寂滅分第十四`,
+        title: `成為心情氣象台的觀察員`,
+        desc: `情緒來襲就像天候變化。不要否認「我沒有生氣」，也不要被雷陣雨捲走，而是像氣象播報員一樣客觀描述它的升起與退去。`,
+        prompt: `用第三人稱記錄今天的一次情緒波動：「下午三點，觀察到自己因為一封訊息感到委屈與胸悶；十分鐘後，這陣烏雲開始慢慢散去。」`
+      },
+      {
+        id: `ex-050`,
+        vol: `2`,
+        num: `練習 050`,
+        chapter: `輯二｜能淨業障分第十六`,
+        title: `消業工程——反轉壞習慣的「四重清淨」`,
+        desc: `所謂業力，其實是過去累積的行為與神經慣性。透過系統化的反省與環境重設，溫柔地把舊慣性轉化為清淨的新迴路。`,
+        prompt: `寫下一個想改掉的舊慣性（例如睡前滑手機、情緒性消費），設計一個「增加阻礙」的小改變（如手機放客廳充電、刪除一鍵結帳）。`
+      },
+      {
+        id: `ex-055`,
+        vol: `3`,
+        num: `練習 055`,
+        chapter: `輯三｜一體同觀分第十八`,
+        title: `以慧眼洞澈大腦的慣性反應`,
+        desc: `當別人對我們不禮貌或遇到突發挫折時，大腦會在幾毫秒內啟動防禦反射。練習在反射與行動之間拉開一點空隙。`,
+        prompt: `回溯今天一次差點脫口而出重話的時刻，寫下當時大腦自動跳出的劇本是什麼，以及若多留三秒鐘，你會選擇什麼回應。`
+      },
+      {
+        id: `ex-062`,
+        vol: `3`,
+        num: `練習 062`,
+        chapter: `輯三｜離色離相分第二十（P.174）`,
+        title: `釐清習慣與身分認同的關聯`,
+        desc: `《原子習慣》教你建立理想形象，但《金剛經》要你誠實自問：你喜歡的是習慣的本身，還是這個習慣替你贏來的外在頭銜與掌聲？`,
+        prompt: `檢視你目前最努力維持的一個好習慣：如果這件事永遠不會被任何人看見、也沒有任何獎賞，你還願意繼續做嗎？寫下真實答案。`
+      },
+      {
+        id: `ex-069`,
+        vol: `3`,
+        num: `練習 069`,
+        chapter: `輯三｜無法可得分第二十二`,
+        title: `心靈行李箱——清空你的「有所得」執著`,
+        desc: `總是想從外界抓取頭銜、認同或安全感，反而印證了內心深處的匱乏感。你本來就是完整的，無須靠外物證明價值。`,
+        prompt: `想像整理一只心靈行李箱，寫下三樣你最近緊抓不放卻讓你倍感沉重的期待（例如某人的肯定、特定的職稱），練習在紙上將它們「卸下」。`
+      },
+      {
+        id: `ex-073`,
+        vol: `3`,
+        num: `練習 073`,
+        chapter: `輯三｜福智無比分第二十四（P.197）`,
+        title: `布施，從最小的那一步開始`,
+        desc: `無論是財富或關懷，都不必等到富甲一方才開始付出。小小的善意與定期微額布施，能培養豐盛而非匱乏的心態。`,
+        prompt: `設定一個你能輕鬆持續的微小布施行動（如一句真誠的讚美、給身邊人的安心陪伴，或小額定期捐助），記錄執行後的內在感受。`
+      },
+      {
+        id: `ex-080`,
+        vol: `4`,
+        num: `練習 080`,
+        chapter: `輯四｜法身非相分第二十六`,
+        title: `不要錯過第二次練習`,
+        desc: `建立習慣難免中斷一次；真正讓習慣瓦解的不是第一次失誤，而是自我責備後放棄第二次。「重重舉起，輕輕放下」。`,
+        prompt: `若昨天有某個計畫中斷了，寫下今天立刻接續的最小補救步驟（哪怕只做一分鐘），不把中斷當成失敗。`
+      },
+      {
+        id: `ex-097`,
+        vol: `4`,
+        num: `練習 097`,
+        chapter: `輯四｜應化非真分第三十二`,
+        title: `以「如如不動」的定力克服無聊`,
+        desc: `所有習慣進入平台期後，都會變得平淡無聊。多巴胺驅動的新鮮感退去時，正是靠平靜定力繼續前行的時刻。`,
+        prompt: `當某件長期耕耘的事讓你感到乏味時，寫下一個不用靠手機滑短影音轉移注意力、而是安靜陪自己度過十分鐘無聊的方式（如泡茶、專注編織）。`
+      },
+      {
+        id: `ex-099`,
+        vol: `4`,
+        num: `練習 099 & 100`,
+        chapter: `輯四｜應化非真分第三十二`,
+        title: `書寫誦讀《金剛經》× 建構菩提心金字塔`,
+        desc: `「一切有為法，如夢幻泡影，如露亦如電，應作如是觀。」將自己這段時間累積的微行動與成長複利，進一步擴展為利他願景。`,
+        prompt: `抄寫一次這四句偈，並寫下一位你希望用自己的經驗去陪伴或鼓勵的人，完成從「自我修練」到「無我利他」的閉環。`
+      }
+    ];
+
+    const LADDER_DATA = [
+      {
+        title: `第一階：10 萬起步階——減少雜訊，累積第一桶本金與正確觀念`,
+        desc: `《I人理財》指出，小資金階段切忌因想快速翻倍而頻繁殺進殺出，否則手續費與交易稅會吃光獲利；《金剛習慣》則提醒「識破非法相防詐陷阱」，不碰自己看不懂的高槓桿與明牌。專注本業收入與儲蓄率，用小額定期定額市值型 ETF 開始第一塊錢的微塵累積。`
+      },
+      {
+        title: `第二階：100 萬累積階——紀律化微行動，看穿波動幻象`,
+        desc: `資產達百萬級距時，市場單日波動已開始令人有感。此時最需要「不住相投資」與「定期再平衡」的自動化機制：關掉即時報價推播、與市場保持優雅距離，把每天看盤的精力收回來精進專業與閱讀，讓時間與複利自然運作。`
+      },
+      {
+        title: `第三階：1,000 萬配置階與四種 FIRE 計畫——財務是工具，自由才是目標`,
+        desc: `來到千萬階級，重點轉向多元資產配置與依性格挑選適合的 FIRE（財務獨立、提早退休）方案。如同《金剛經》所言，財富與身分只是載具而非終點——當財務底氣足夠時，更要透過「發心與利他」將時間留給真正重要的人與熱愛之事。`
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      selectedVol: `all`,
+      selectedExerciseId: `ex-001`,
+      completedIds: [],
+      reflections: {},
+      tracker21: Array(21).fill(false),
+      savedHabits: [
+        { name: `每日安靜閱讀與筆記 10 分鐘`, passion: 8, effect: 8, quad: `第一象限：得心應手` }
+      ]
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let compoundingChart = null;
+    let currentDayCount = 365;
+
+    function getCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    const STORAGE_KEY = 'diamond-habits-state-v1';
+    async function persistState() {
+      let saved = false;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        saved = true;
+      } catch (e) { /* The page remains usable without persistent storage. */ }
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          saved = true;
+        } catch (e) { /* The browser copy remains available. */ }
+      }
+      const status = document.getElementById('storage-status');
+      if (status) status.textContent = saved
+        ? '筆記與打卡已保存在目前瀏覽器，可匯出文字檔備份。'
+        : '本次變更暫存於目前頁面，請匯出紀錄以保留。';
+      return saved;
+    }
+
+    function selectFriction(index) {
+      for (let i = 0; i < FRICTION_CASES.length; i++) {
+        const btn = document.getElementById(`fric-btn-${i}`);
+        if (btn) {
+          btn.classList.toggle(`active`, i === index);
+          btn.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+        }
+      }
+      const data = FRICTION_CASES[index];
+      if (!data) return;
+      const oldEl = document.getElementById(`fric-old`);
+      const newEl = document.getElementById(`fric-new`);
+      const refEl = document.getElementById(`fric-ex-ref`);
+      if (oldEl) oldEl.textContent = data.oldText;
+      if (newEl) newEl.textContent = data.newText;
+      if (refEl) refEl.textContent = data.ref;
+    }
+
+    function selectLoopStep(index) {
+      for (let i = 0; i < LOOP_STEPS.length; i++) {
+        const btn = document.getElementById(`loop-btn-${i}`);
+        if (btn) {
+          btn.classList.toggle(`active`, i === index);
+          btn.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+        }
+      }
+      const data = LOOP_STEPS[index];
+      if (!data) return;
+      const titleEl = document.getElementById(`loop-pair-title`);
+      const descEl = document.getElementById(`loop-pair-desc`);
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+    }
+
+    function buildCompoundingSeries(days) {
+      const labels = [];
+      const upData = [];
+      const downData = [];
+      const step = days > 90 ? 5 : 1;
+      for (let d = 0; d <= days; d += step) {
+        labels.push(`第 ${d} 天`);
+        upData.push(Number(Math.pow(1.01, d).toFixed(2)));
+        downData.push(Number(Math.pow(0.99, d).toFixed(2)));
+      }
+      if (days % step !== 0) {
+        labels.push(`第 ${days} 天`);
+        upData.push(Number(Math.pow(1.01, days).toFixed(2)));
+        downData.push(Number(Math.pow(0.99, days).toFixed(2)));
+      }
+      return { labels, upData, downData };
+    }
+
+    function renderCompoundingChart(days) {
+      const canvas = document.getElementById(`compoundingChart`);
+      if (!canvas) return;
+      if (typeof Chart === 'undefined') {
+        canvas.parentElement.hidden = true;
+        document.getElementById('compounding-fallback').hidden = false;
+        return;
+      }
+
+      const { labels, upData, downData } = buildCompoundingSeries(days);
+      const data1 = getCssVar(`--data-1`);
+      const data2 = getCssVar(`--data-2`);
+      const gridColor = getCssVar(`--outline-variant`);
+      const textColor = getCssVar(`--on-surface-variant`);
+      const baselineColor = getCssVar(`--outline`);
+
+      if (compoundingChart) {
+        compoundingChart.data.labels = labels;
+        compoundingChart.data.datasets[0].data = upData;
+        compoundingChart.data.datasets[1].data = downData;
+        compoundingChart.update(`none`);
+        return;
+      }
+
+      compoundingChart = new Chart(canvas.getContext(`2d`), {
+        type: `line`,
+        data: {
+          labels,
+          datasets: [
+            {
+              label: `每日微調 +1%（微塵複利）`,
+              data: upData,
+              borderColor: data1,
+              backgroundColor: data1,
+              borderWidth: 2,
+              pointRadius: 0,
+              tension: 0.25
+            },
+            {
+              label: `每日退步 -1%（慣性消耗）`,
+              data: downData,
+              borderColor: data2,
+              backgroundColor: data2,
+              borderWidth: 1.5,
+              borderDash: [4, 4],
+              pointRadius: 0,
+              tension: 0.25
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: true,
+              labels: {
+                color: textColor,
+                boxWidth: 14,
+                font: { size: 12 }
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return `${ctx.dataset.label}：${ctx.parsed.y} 倍`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              border: { color: baselineColor },
+              ticks: { color: textColor, maxTicksLimit: 6 }
+            },
+            y: {
+              grid: { color: gridColor },
+              border: { display: false },
+              ticks: {
+                color: textColor,
+                callback: function(val) { return `${val}×`; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function updateCompoundingChart(val) {
+      const days = Math.max(1, Math.min(365, parseInt(val, 10) || 365));
+      currentDayCount = days;
+      const upVal = Math.pow(1.01, days).toFixed(2);
+      const downVal = Math.pow(0.99, days).toFixed(2);
+      const readout = document.getElementById(`day-readout`);
+      if (readout) {
+        readout.textContent = `第 ${days} 天｜${upVal}× vs ${downVal}×`;
+      }
+      const fallback = document.getElementById('compounding-fallback');
+      if (fallback) fallback.textContent = `第 ${days} 天：每日進步 1% 為 ${upVal} 倍，每日退步 1% 為 ${downVal} 倍。`;
+      renderCompoundingChart(days);
+    }
+
+    function getQuadrantInfo(passion, effect) {
+      if (passion >= 6 && effect >= 6) {
+        return {
+          quad: `第一象限：得心應手`,
+          title: `第一象限：有天賦熱情 × 執行效果佳（得心應手）`,
+          body: `這正是最適合你的個人修練路徑。就像喜歡跑步的人靠有氧維持健康，做起來幾乎不費意志力，最容易長久累積成「金剛習慣」。`
+        };
+      }
+      if (passion >= 6 && effect < 6) {
+        return {
+          quad: `第二象限：喜愛但低效`,
+          title: `第二象限：有熱情喜愛 × 目前成效較低`,
+          body: `你很享受這個過程（例如喜歡慢慢散步），但若期望達成特定目標（如快速減重）則成效有限。建議微調難度或重新對齊期待，別因此自我挫敗。`
+        };
+      }
+      if (passion < 6 && effect < 6) {
+        return {
+          quad: `第三象限：雙輸放棄`,
+          title: `第三象限：無熱情 × 成效也差（容易放棄）`,
+          body: `就像看到別人推崇超慢跑而跟風，自己卻膝蓋疼痛又不喜歡。請果斷依「法者無法可說」放手，改找其他符合你體質與天賦的替代方案。`
+        };
+      }
+      return {
+        quad: `第四象限：盲從他人`,
+        title: `第四象限：成效不錯 × 但自己沒興趣（盲從他人）`,
+        body: `雖然按表操課有效，但若缺乏內在熱情，一旦失去外在監督或新鮮感退去就容易中斷。試著把這個動作與你喜歡的情境（如聽音樂、換到河堤公園）結合。`
+      };
+    }
+
+    function updateQuadrant() {
+      const pSlider = document.getElementById(`passion-slider`);
+      const eSlider = document.getElementById(`effect-slider`);
+      const pVal = document.getElementById(`passion-val`);
+      const eVal = document.getElementById(`effect-val`);
+      if (!pSlider || !eSlider) return;
+
+      const passion = parseInt(pSlider.value, 10);
+      const effect = parseInt(eSlider.value, 10);
+      if (pVal) pVal.textContent = `${passion} 分`;
+      if (eVal) eVal.textContent = `${effect} 分`;
+
+      const info = getQuadrantInfo(passion, effect);
+      const titleEl = document.getElementById(`quad-diagnosis-title`);
+      const bodyEl = document.getElementById(`quad-diagnosis-body`);
+      if (titleEl) titleEl.textContent = info.title;
+      if (bodyEl) bodyEl.textContent = info.body;
+
+      // Map 1..10 onto SVG coordinates: x in [55..325], y in [265..35]
+      const cx = 40 + ((passion - 0.5) / 10) * 300;
+      const cy = 280 - ((effect - 0.5) / 10) * 260;
+
+      const dot = document.getElementById(`quad-dot`);
+      const ring = document.getElementById(`quad-dot-ring`);
+      const label = document.getElementById(`quad-dot-label`);
+      if (dot) {
+        dot.setAttribute(`cx`, cx.toFixed(1));
+        dot.setAttribute(`cy`, cy.toFixed(1));
+      }
+      if (ring) {
+        ring.setAttribute(`cx`, cx.toFixed(1));
+        ring.setAttribute(`cy`, cy.toFixed(1));
+      }
+      if (label) {
+        const labelY = cy < 65 ? cy + 24 : cy - 16;
+        const clampedX = Math.max(95, Math.min(285, cx));
+        label.setAttribute(`x`, clampedX.toFixed(1));
+        label.setAttribute(`y`, labelY.toFixed(1));
+        label.textContent = `目前位置 (${passion}, ${effect})`;
+      }
+    }
+
+    function loadHabitPreset(name, passion, effect) {
+      const nameInput = document.getElementById(`habit-name-input`);
+      const pSlider = document.getElementById(`passion-slider`);
+      const eSlider = document.getElementById(`effect-slider`);
+      if (nameInput) nameInput.value = name;
+      if (pSlider) pSlider.value = passion;
+      if (eSlider) eSlider.value = effect;
+      updateQuadrant();
+    }
+
+    function renderSavedHabits() {
+      const container = document.getElementById(`saved-habits-list`);
+      if (!container) return;
+      container.innerHTML = ``;
+      if (!appState.savedHabits || appState.savedHabits.length === 0) {
+        const empty = document.createElement(`p`);
+        empty.className = `muted`;
+        empty.style.margin = `0`;
+        empty.textContent = `尚未加入習慣定位紀錄。調整上方滑桿後點擊「加入我的習慣定位清單」即可儲存。`;
+        container.appendChild(empty);
+        return;
+      }
+
+      appState.savedHabits.forEach((item, idx) => {
+        const row = document.createElement(`div`);
+        row.className = `saved-row`;
+
+        const left = document.createElement(`div`);
+        const strong = document.createElement(`strong`);
+        strong.textContent = item.name;
+        const meta = document.createElement(`span`);
+        meta.className = `ex-meta`;
+        meta.textContent = `${item.quad}（熱情 ${item.passion}／成效 ${item.effect}）`;
+        left.appendChild(strong);
+        left.appendChild(meta);
+
+        const delBtn = document.createElement(`button`);
+        delBtn.type = `button`;
+        delBtn.className = `kiln-btn`;
+        delBtn.style.minHeight = `44px`;
+        delBtn.textContent = `移除`;
+        delBtn.onclick = function() { removeHabit(idx); };
+
+        row.appendChild(left);
+        row.appendChild(delBtn);
+        container.appendChild(row);
+      });
+    }
+
+    function saveHabitToList() {
+      const nameInput = document.getElementById(`habit-name-input`);
+      const pSlider = document.getElementById(`passion-slider`);
+      const eSlider = document.getElementById(`effect-slider`);
+      const statusEl = document.getElementById(`habit-save-status`);
+      if (!nameInput || !pSlider || !eSlider) return;
+
+      const name = nameInput.value.trim();
+      if (!name) {
+        if (statusEl) statusEl.textContent = `請先輸入想評估的習慣名稱。`;
+        return;
+      }
+      const passion = parseInt(pSlider.value, 10);
+      const effect = parseInt(eSlider.value, 10);
+      const info = getQuadrantInfo(passion, effect);
+
+      appState.savedHabits.unshift({ name, passion, effect, quad: info.quad });
+      if (appState.savedHabits.length > 8) appState.savedHabits.pop();
+      renderSavedHabits();
+      persistState();
+      if (statusEl) statusEl.textContent = `已儲存「${name}」至個人清單。`;
+    }
+
+    function removeHabit(index) {
+      appState.savedHabits.splice(index, 1);
+      renderSavedHabits();
+      persistState();
+    }
+
+    function filterVolume(vol) {
+      appState.selectedVol = vol;
+      const vols = [`all`, `1`, `2`, `3`, `4`];
+      vols.forEach((v) => {
+        const btn = document.getElementById(`vol-btn-${v}`);
+        if (btn) {
+          btn.classList.toggle(`active`, v === vol);
+          btn.setAttribute('aria-pressed', v === vol ? 'true' : 'false');
+        }
+      });
+
+      const visible = vol === `all` ? EXERCISES : EXERCISES.filter((ex) => ex.vol === vol);
+      if (visible.length > 0 && !visible.some((ex) => ex.id === appState.selectedExerciseId)) {
+        appState.selectedExerciseId = visible[0].id;
+      }
+      renderExercises();
+      renderExerciseDetail();
+      persistState();
+    }
+
+    function renderExercises() {
+      const listEl = document.getElementById(`exercise-list`);
+      const badgeEl = document.getElementById(`practice-progress-badge`);
+      if (!listEl) return;
+
+      listEl.innerHTML = ``;
+      const visible = appState.selectedVol === `all`
+        ? EXERCISES
+        : EXERCISES.filter((ex) => ex.vol === appState.selectedVol);
+
+      visible.forEach((ex) => {
+        const isDone = appState.completedIds.includes(ex.id);
+        const isSelected = appState.selectedExerciseId === ex.id;
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `exercise-item-btn${isSelected ? ' selected' : ''}${isDone ? ' done' : ''}`;
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        btn.setAttribute('aria-controls', 'exercise-detail-panel');
+        btn.onclick = function() { selectExercise(ex.id); };
+
+        const left = document.createElement(`span`);
+        const meta = document.createElement(`span`);
+        meta.className = `ex-meta`;
+        meta.textContent = `${ex.num}｜${ex.chapter}`;
+        const title = document.createElement(`span`);
+        title.className = `ex-title`;
+        title.textContent = ex.title;
+        left.appendChild(meta);
+        left.appendChild(title);
+
+        const status = document.createElement(`span`);
+        status.className = `ex-status`;
+        status.textContent = isDone ? `已完成` : `未完成`;
+
+        btn.appendChild(left);
+        btn.appendChild(status);
+        listEl.appendChild(btn);
+      });
+
+      if (badgeEl) {
+        badgeEl.textContent = `已完成實作：${appState.completedIds.length} / ${EXERCISES.length} 題`;
+      }
+    }
+
+    function selectExercise(id) {
+      appState.selectedExerciseId = id;
+      renderExercises();
+      renderExerciseDetail();
+      persistState();
+      if (window.matchMedia('(max-width: 640px)').matches) {
+        document.getElementById('exercise-detail-panel').scrollIntoView({
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+          block: 'start'
+        });
+      }
+    }
+
+    function renderExerciseDetail() {
+      const ex = EXERCISES.find((item) => item.id === appState.selectedExerciseId) || EXERCISES[0];
+      if (!ex) return;
+
+      const chapEl = document.getElementById(`detail-chapter`);
+      const titleEl = document.getElementById(`detail-title`);
+      const descEl = document.getElementById(`detail-desc`);
+      const promptEl = document.getElementById(`detail-prompt`);
+      const inputEl = document.getElementById(`reflection-input`);
+      const doneBtn = document.getElementById(`toggle-done-btn`);
+      const statusEl = document.getElementById(`journal-status`);
+
+      if (chapEl) chapEl.textContent = ex.chapter;
+      if (titleEl) titleEl.textContent = `${ex.num}：${ex.title}`;
+      if (descEl) descEl.textContent = ex.desc;
+      if (promptEl) promptEl.textContent = ex.prompt;
+      if (inputEl) inputEl.value = appState.reflections[ex.id] || ``;
+      if (statusEl) statusEl.textContent = ``;
+
+      const isDone = appState.completedIds.includes(ex.id);
+      if (doneBtn) {
+        doneBtn.textContent = isDone ? `取消「已完成」標記` : `標記為已完成今日練習`;
+        doneBtn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+      }
+    }
+
+    async function saveCurrentReflection(text) {
+      appState.reflections[appState.selectedExerciseId] = text;
+      const saved = await persistState();
+      const statusEl = document.getElementById('journal-status');
+      if (statusEl) statusEl.textContent = saved ? '筆記已儲存。' : '筆記暫存於目前頁面，請匯出紀錄以保留。';
+    }
+
+    function toggleExerciseDone() {
+      const id = appState.selectedExerciseId;
+      const idx = appState.completedIds.indexOf(id);
+      if (idx === -1) {
+        appState.completedIds.push(id);
+      } else {
+        appState.completedIds.splice(idx, 1);
+      }
+      renderExercises();
+      renderExerciseDetail();
+      persistState();
+    }
+
+    function render21Tracker() {
+      const grid = document.getElementById(`tracker-21-grid`);
+      const countEl = document.getElementById(`day-streak-count`);
+      if (!grid) return;
+
+      grid.innerHTML = ``;
+      let checkedCount = 0;
+      appState.tracker21.forEach((checked, idx) => {
+        if (checked) checkedCount++;
+        const cell = document.createElement(`button`);
+        cell.type = `button`;
+        cell.className = `day-cell${checked ? ' checked' : ''}`;
+        cell.textContent = `D${idx + 1}`;
+        cell.setAttribute(`aria-pressed`, checked ? `true` : `false`);
+        cell.setAttribute('aria-label', `第 ${idx + 1} 天，${checked ? '已打卡' : '未打卡'}`);
+        cell.onclick = function() { toggleDayCell(idx); };
+        grid.appendChild(cell);
+      });
+
+      if (countEl) countEl.textContent = String(checkedCount);
+    }
+
+    function toggleDayCell(idx) {
+      appState.tracker21[idx] = !appState.tracker21[idx];
+      render21Tracker();
+      persistState();
+    }
+
+    function exportJournal() {
+      const lines = [
+        `《金剛習慣》個人實修練習紀錄`,
+        `==============================`,
+        `已完成題數：${appState.completedIds.length} / ${EXERCISES.length}`,
+        `21天追蹤打卡：${appState.tracker21.filter(Boolean).length} / 21 天`,
+        ``
+      ];
+
+      EXERCISES.forEach((ex) => {
+        const note = appState.reflections[ex.id];
+        const done = appState.completedIds.includes(ex.id) ? `[已完成]` : `[未完成]`;
+        if (note || appState.completedIds.includes(ex.id)) {
+          lines.push(`${done} ${ex.num} ${ex.title}`);
+          if (note) lines.push(`筆記：${note}`);
+          lines.push(``);
+        }
+      });
+
+      if (appState.savedHabits.length > 0) {
+        lines.push(`四象限習慣定位清單：`);
+        appState.savedHabits.forEach((h) => {
+          lines.push(`- ${h.name}｜${h.quad}（熱情 ${h.passion}／成效 ${h.effect}）`);
+        });
+      }
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `diamond-habits-journal.txt`
+        });
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `diamond-habits-journal.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+      const statusEl = document.getElementById(`journal-status`);
+      if (statusEl) statusEl.textContent = `已匯出純文字練習紀錄檔。`;
+    }
+
+    function handleResetAll(btn) {
+      const statusEl = document.getElementById(`journal-status`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認重設`;
+        if (statusEl) statusEl.textContent = `提醒：此動作將清除手寫筆記與打卡紀錄，請再次點擊以確認。`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設全部紀錄`;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      filterVolume(`all`);
+      render21Tracker();
+      renderSavedHabits();
+      persistState();
+      if (statusEl) statusEl.textContent = `已重設所有實修紀錄。`;
+    }
+
+    function selectLadder(index) {
+      for (let i = 0; i < LADDER_DATA.length; i++) {
+        const btn = document.getElementById(`lad-btn-${i}`);
+        if (btn) {
+          btn.classList.toggle(`active`, i === index);
+          btn.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+        }
+      }
+      const item = LADDER_DATA[index];
+      if (!item) return;
+      const tEl = document.getElementById(`lad-title`);
+      const dEl = document.getElementById(`lad-desc`);
+      if (tEl) tEl.textContent = item.title;
+      if (dEl) dEl.textContent = item.desc;
+    }
+
+    function restoreState(loaded) {
+      if (!loaded || typeof loaded !== 'object') return;
+      const ids = new Set(EXERCISES.map(function (ex) { return ex.id; }));
+      if (['all', '1', '2', '3', '4'].includes(loaded.selectedVol)) appState.selectedVol = loaded.selectedVol;
+      if (ids.has(loaded.selectedExerciseId)) appState.selectedExerciseId = loaded.selectedExerciseId;
+      if (Array.isArray(loaded.completedIds)) appState.completedIds = [...new Set(loaded.completedIds.filter(id => ids.has(id)))];
+      if (loaded.reflections && typeof loaded.reflections === 'object') {
+        for (const id of ids) {
+          if (typeof loaded.reflections[id] === 'string') appState.reflections[id] = loaded.reflections[id];
+        }
+      }
+      if (Array.isArray(loaded.tracker21) && loaded.tracker21.length === 21) appState.tracker21 = loaded.tracker21.map(value => value === true);
+      if (Array.isArray(loaded.savedHabits)) {
+        appState.savedHabits = loaded.savedHabits.filter(h => h && typeof h.name === 'string' &&
+          Number.isInteger(h.passion) && h.passion >= 1 && h.passion <= 10 &&
+          Number.isInteger(h.effect) && h.effect >= 1 && h.effect <= 10).slice(0, 8).map(h => ({
+            name: h.name.slice(0, 40), passion: h.passion, effect: h.effect,
+            quad: getQuadrantInfo(h.passion, h.effect).quad
+          }));
+      }
+    }
+
+    async function initApp() {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) restoreState(JSON.parse(stored));
+      } catch (e) { /* Start with defaults if no valid browser record is available. */ }
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreState(saved);
+        } catch (e) {
+          // Use defaults
+        }
+      }
+
+      selectFriction(0);
+      selectLoopStep(0);
+      updateCompoundingChart(365);
+      updateQuadrant();
+      renderSavedHabits();
+      filterVolume(appState.selectedVol || `all`);
+      render21Tracker();
+      selectLadder(0);
+      document.querySelectorAll('th').forEach(function (th) { th.scope = 'col'; });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
